@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لعبة مريم بركات 🐍🪜</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ffe6f2,#fff5cc);
+    text-align:center;
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    color:#d63384;
+    font-size:42px;
+}
+
+h2{
+    color:#444;
+}
+
+#board{
+    display:grid;
+    grid-template-columns: repeat(10, 55px);
+    grid-template-rows: repeat(10, 55px);
+    gap:2px;
+    justify-content:center;
+    margin:20px auto;
+    background:#333;
+    padding:5px;
+    border-radius:15px;
+    width:max-content;
+}
+
+.cell{
+    width:55px;
+    height:55px;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    border-radius:6px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.player{
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    position:absolute;
+}
+
+#p1{
+    background:red;
+    bottom:4px;
+    left:4px;
+}
+
+#p2{
+    background:blue;
+    bottom:4px;
+    right:4px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#d63384;
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#status{
+    margin-top:15px;
+    font-size:22px;
+    color:#222;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🐍🪜 لعبة مريم بركات</h1>
+<h2>✨ نورت لعبة مريم بركات ✨</h2>
+
+<div id="board"></div>
+
+<button onclick="rollDice()">🎲 ارمي الزهر</button>
+
+<div id="status">ابدأ اللعب 🎮</div>
+
+<script>
+
+const board = document.getElementById("board");
+
+for(let i=100;i>=1;i--){
+    const cell=document.createElement("div");
+    cell.className="cell";
+    cell.id="cell-"+i;
+    cell.innerText=i;
+    board.appendChild(cell);
+}
+
+let positions=[1,1];
+let currentPlayer=0;
+
+const snakes={
+    99:54,
+    92:35,
+    70:55,
+    52:42,
+    25:2,
+    95:72
+};
+
+const ladders={
+    6:25,
+    11:40,
+    17:69,
+    46:90,
+    60:85
+};
+
+function renderPlayers(){
+
+    document.querySelectorAll(".player").forEach(p=>p.remove());
+
+    positions.forEach((pos,index)=>{
+
+        const token=document.createElement("div");
+        token.className="player";
+        token.id=index===0?"p1":"p2";
+
+        document.getElementById("cell-"+pos).appendChild(token);
+    });
+}
+
+function rollDice(){
+
+    const dice=Math.floor(Math.random()*6)+1;
+
+    positions[currentPlayer]+=dice;
+
+    if(positions[currentPlayer]>100){
+        positions[currentPlayer]=100;
+    }
+
+    if(snakes[positions[currentPlayer]]){
+        alert("🐍 أكلتك تعبان!");
+        positions[currentPlayer]=snakes[positions[currentPlayer]];
+    }
+
+    if(ladders[positions[currentPlayer]]){
+        alert("🪜 طلعت سلم!");
+        positions[currentPlayer]=ladders[positions[currentPlayer]];
+    }
+
+    renderPlayers();
+
+    if(positions[currentPlayer]===100){
+        document.getElementById("status").innerText=
+        "🎉 اللاعب "+(currentPlayer+1)+" كسب اللعبة!";
+        return;
+    }
+
+    document.getElementById("status").innerText=
+    "اللاعب "+(currentPlayer+1)+" رمى "+dice;
+
+    currentPlayer=currentPlayer===0?1:0;
+}
+
+renderPlayers();
+
+</script>
+
+</body>
+</html>
